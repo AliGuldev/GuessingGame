@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Guessing Game</title>
+</head>
+<body>
+  <h1>Number Guessing Game</h1>
+  <p id="hash"></p>
+
+  <script>
+    let playAgain = true;
+
+    while (playAgain) {
+      // Generates a random number between 1 and 10
+      let randomNumber = Math.floor(Math.random() * 10) + 1;
+      document.getElementById("hash").innerHTML = "# " + randomNumber; // shows the hashed number at the top
+      console.log(randomNumber);
+
+      let guess;
+      let attempts = 0;
+
+      // Repeats until correct guess
+      do {
+        guess = parseInt(prompt("Guess a number between 1 and 10."));
+        attempts++;
+
+        if (guess > randomNumber) {
+          alert("Your guess was too high, guess again.");
+        } else if (guess < randomNumber) {
+          alert("Your guess was too low, guess again.");
+        } else if (guess === randomNumber) {
+          alert("You guessed it in " + attempts + " guesses!");
+        } else {
+          alert("Please enter a valid number.");
+        }
+
+      } while (guess !== randomNumber);
+    }
+  </script>
+</body>
+</html>
